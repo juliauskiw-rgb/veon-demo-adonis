@@ -1,0 +1,87 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, TELEGRAM, SOCIALS, byBank } from "../data/site";
+const banks = [
+  { label: "Правий берег", items: byBank("right") },
+  { label: "Лівий берег", items: byBank("left") },
+  { label: "Київська область", items: byBank("region") },
+];
+const sections = ["Ціни", "Акції", "Статті", "Контакти", "Політика конфіденційності"];
+---
+<section id="kontakty" class="section section--surface kontakty" data-rec="R-012" aria-labelledby="kontakty-title">
+  <div class="container k-grid">
+    <div class="k-col k-col--main">
+      <h2 id="kontakty-title" class="k-h2">Контакти</h2>
+      <p class="k-label">Контакт-центр</p>
+      <a class="k-phone" href={PHONE_MAIN.href}>{PHONE_MAIN.label}</a>
+      <p class="k-note">Запис до лікаря, підбір філії, вартість послуг.</p>
+      <p class="k-label k-label--gap">Месенджер</p>
+      <a class="k-link" href={TELEGRAM.href} target="_blank" rel="noopener"><Icon name="telegram" />Telegram-бот контакт-центру</a>
+      <p class="k-label k-label--gap">Для іноземних пацієнтів</p>
+      <p class="k-note">Міжнародна лінія ADONIS International: <a class="k-inline" href="tel:+19293386312">+1 929 338 6312</a></p>
+    </div>
+
+    <div class="k-col k-col--branches">
+      <h3 class="k-label">Філії</h3>
+      {banks.map((g) => (
+        <div class="k-bank">
+          <p class="k-bank__label">{g.label}</p>
+          <ul role="list">
+            {g.items.map((b) => <li><a href={`#${b.id}`}><span class="k-bank__d">{b.district}</span> <span class="k-bank__s">{b.street}</span></a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="k-col">
+      <h3 class="k-label">Соцмережі</h3>
+      <ul class="k-list" role="list">
+        {SOCIALS.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}<span class="k-handle">{s.handle}</span></a></li>)}
+      </ul>
+      <h3 class="k-label k-label--gap">Розділи</h3>
+      <ul class="k-list" role="list">
+        {sections.map((s) => <li><FutureLink arrow={false}>{s}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kontakty { padding-bottom: var(--s-5); }
+  .k-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5) var(--gutter); }
+  .k-h2 { font-size: var(--fs-2); margin-bottom: var(--s-4); }
+  .k-label { font-family: var(--font-body); font-size: var(--fs-6); font-weight: 600; color: var(--color-primary); letter-spacing: 0; line-height: 1.3; margin-bottom: var(--s-1); }
+  .k-label--gap { margin-top: var(--s-4); }
+  .k-phone { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-3); line-height: 1.1; text-decoration: none; white-space: nowrap; }
+  .k-phone:hover { text-decoration: underline; }
+  .k-note { margin-top: 0.25rem; font-size: var(--fs-6); color: var(--color-muted); }
+  .k-inline { color: var(--color-text); font-weight: 600; white-space: nowrap; }
+  .k-link { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--h-chip); font-weight: 600; color: var(--color-primary-strong); text-decoration: none; }
+  .k-link:hover { text-decoration: underline; }
+  .k-bank + .k-bank { margin-top: var(--s-3); }
+  .k-bank__label { font-size: var(--fs-6); color: var(--color-muted); padding-bottom: 0.25rem; border-bottom: 1px solid var(--color-river); }
+  .k-bank a { display: flex; flex-wrap: wrap; gap: 0 var(--s-1); align-items: baseline; min-height: var(--h-chip); padding-block: 0.5rem; text-decoration: none; border-bottom: 1px solid var(--color-river); }
+  .k-bank a:hover .k-bank__d { text-decoration: underline; }
+  .k-bank__d { font-weight: 600; }
+  .k-bank__s { font-size: var(--fs-6); color: var(--color-muted); }
+  .k-list li a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-1); min-height: var(--h-chip); padding-block: 0.6rem; font-weight: 500; text-decoration: none; }
+  .k-list li a:hover { text-decoration: underline; }
+  .k-handle { font-size: var(--fs-6); color: var(--color-muted); }
+  .k-list :global(.future-link) { font-size: var(--fs-6); }
+  @media (min-width: 768px) { .k-col:last-child :global(.future-link__note) { left: auto; right: 0; } }
+  @media (min-width: 768px) {
+    .k-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .k-col--main { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .k-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .k-col--main { grid-column: 1 / span 4; }
+    .k-col--branches { grid-column: 5 / span 4; padding-top: calc(var(--fs-2) * 1.05 + var(--s-4)); }
+    .k-col:last-child { grid-column: 10 / -1; padding-top: calc(var(--fs-2) * 1.05 + var(--s-4)); }
+  }
+  @media (min-width: 1280px) {
+    .k-col--branches { grid-column: 6 / span 4; }
+    .k-col:last-child { grid-column: 11 / -1; }
+  }
+</style>

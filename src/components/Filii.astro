@@ -1,0 +1,85 @@
+---
+import BranchRow from "./BranchRow.astro";
+import { byBank } from "../data/site";
+const right = byBank("right");
+const left = byBank("left");
+const region = byBank("region");
+---
+<section id="filii" class="section filii" data-rec="R-006" aria-labelledby="filii-title">
+  <div class="container">
+    <div class="filii__head">
+      <h2 id="filii-title" class="h2">Філії ADONIS у Києві та області</h2>
+      <p class="lead">Оберіть свій берег: у кожної філії — маршрут і дзвінок у контакт-центр. Години роботи вказані там, де вони опубліковані.</p>
+    </div>
+
+    <div class="banks">
+      <div class="banks__col banks__col--right">
+        <h3 class="banks__label">Правий берег</h3>
+        {right.map((b) => <BranchRow b={b} />)}
+      </div>
+
+      <div class="banks__river" aria-hidden="true">
+        <svg class="banks__svg banks__svg--v" viewBox="0 0 100 600" preserveAspectRatio="none" focusable="false"><path d="M50 0 V200 L30 260 V420 L52 480 V600" /></svg>
+        <svg class="banks__svg banks__svg--h" viewBox="0 0 400 40" preserveAspectRatio="none" focusable="false"><path d="M-10 18 H120 L150 26 H260 L290 14 H410" /></svg>
+        <span class="banks__river-name">Дніпро</span>
+      </div>
+
+      <div class="banks__col banks__col--left">
+        <h3 class="banks__label">Лівий берег</h3>
+        {left.map((b) => <BranchRow b={b} />)}
+      </div>
+
+      <figure class="facade">
+        <picture>
+          <source type="image/avif" srcset="/img/osokorky-640.avif 640w, /img/osokorky-960.avif 960w, /img/osokorky-1440.avif 1440w" sizes="(min-width: 1024px) 1200px, 100vw" />
+          <img src="/img/osokorky-960.webp" srcset="/img/osokorky-640.webp 640w, /img/osokorky-960.webp 960w, /img/osokorky-1440.webp 1440w" sizes="(min-width: 1024px) 1200px, 100vw" width="960" height="540" loading="lazy" decoding="async" alt="Фасад центру ADONIS FAMILY на Осокорках із зеленою вивіскою ADONIS" />
+        </picture>
+        <figcaption>Так виглядає вхід: Дніпровська набережна, 26-К</figcaption>
+      </figure>
+
+      <div class="banks__col banks__col--region">
+        <h3 class="banks__label">Київська область</h3>
+        <div class="banks__region-list">
+          {region.map((b) => <BranchRow b={b} />)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .filii__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .banks { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .banks__label { font-family: var(--font-body); font-size: var(--fs-6); font-weight: 600; color: var(--color-primary); letter-spacing: 0; line-height: 1.3; margin-bottom: var(--s-1); }
+  .banks__col :global(.branch:first-of-type) { border-top-color: var(--color-text); }
+  .banks__river { position: relative; height: 40px; margin-block: var(--s-3); }
+  .banks__svg { width: 100%; height: 100%; overflow: visible; }
+  .banks__svg--h { overflow: hidden; }
+  .banks__svg path { fill: none; stroke: var(--color-river); stroke-width: var(--river-w); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .banks__svg--v { display: none; }
+  .banks__river-name { position: absolute; right: var(--s-2); top: 50%; transform: translateY(-50%); font-size: 0.8125rem; font-weight: 600; color: var(--color-primary-strong); }
+  .banks__col--region { margin-top: var(--s-4); }
+  .facade { margin-top: var(--s-3); }
+  .facade img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .facade figcaption { margin-top: var(--s-1); font-size: var(--fs-6); color: var(--color-muted); }
+
+  @media (min-width: 768px) {
+    .filii__head { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; column-gap: var(--gutter); }
+    .filii__head .h2 { grid-column: 1 / span 6; }
+    .filii__head .lead { grid-column: 7 / -1; }
+    .banks__region-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+  @media (min-width: 1024px) {
+    .banks { grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: var(--gutter); }
+    .banks__col--right { grid-column: 1; grid-row: 1; padding-top: var(--s-4); }
+    .banks__river { grid-column: 2; grid-row: 1 / 3; height: auto; margin: 0; }
+    .banks__svg--h { display: none; }
+    .banks__svg--v { display: block; position: absolute; inset: 0; }
+    .banks__river-name { right: auto; left: 50%; top: var(--s-5); transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; }
+    .banks__col--left { grid-column: 3; grid-row: 1; padding-top: var(--s-4); }
+    .facade { grid-column: 1 / -1; grid-row: 2; margin-top: var(--s-4); }
+    .facade img { aspect-ratio: 24 / 7; }
+    .banks__col--region { grid-column: 1 / -1; grid-row: 3; margin-top: var(--s-5); position: relative; background: var(--color-bg); padding-top: var(--s-2); }
+    .banks__col--region .banks__label { position: relative; }
+  }
+</style>

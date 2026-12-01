@@ -1,0 +1,30 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, mapUrl, type Branch } from "../data/site";
+interface Props { b: Branch; }
+const { b } = Astro.props;
+---
+<article id={b.id} class="branch target-flash" aria-labelledby={`${b.id}-t`}>
+  <div class="branch__head"><h3 id={`${b.id}-t`} class="branch__name">{b.district}</h3>{b.metro && <p class="branch__metro">{b.metro}</p>}</div>
+  <p class="branch__title">{b.title}</p>
+  <p class="branch__street">{b.street}{b.city !== "Київ" && b.city !== b.district ? `, ${b.city}` : ""}</p>
+  {b.hours && (
+    <p class="branch__hours"><span class="visually-hidden">Години роботи: </span>{b.hours.join(" · ")}</p>
+  )}
+  <div class="branch__actions">
+    <a class="arrow-link" href={mapUrl(b.mapQuery)} target="_blank" rel="noopener"><Icon name="route" />Маршрут<span class="visually-hidden"> до філії: {b.street} (відкриється карта)</span></a>
+    <a class="arrow-link" href={PHONE_MAIN.href}><Icon name="phone" />Подзвонити<span class="visually-hidden"> в контакт-центр щодо філії {b.district}</span></a>
+  </div>
+</article>
+
+<style>
+  .branch { display: grid; gap: 0.25rem; padding-block: var(--s-3); border-top: 1px solid var(--color-river); }
+  .branch__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem var(--s-2); }
+  .branch__name { font-size: var(--fs-4); }
+  .branch__metro { font-family: var(--font-body); font-size: var(--fs-6); font-weight: 500; color: var(--color-muted); letter-spacing: 0; }
+  .branch__title { font-size: var(--fs-6); color: var(--color-muted); }
+  .branch__street { font-weight: 500; }
+  .branch__hours { font-size: var(--fs-6); color: var(--color-text); }
+  .branch__actions { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); margin-top: var(--s-1); }
+  .branch__actions :global(svg) { width: 20px; height: 20px; }
+</style>

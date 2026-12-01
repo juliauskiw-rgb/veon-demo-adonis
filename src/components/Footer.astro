@@ -1,0 +1,57 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, TELEGRAM } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="container site-footer__row">
+    <a class="site-footer__logo" href="#top" aria-label="ADONIS — на початок сторінки">
+      <img src="/img/adonis-logo.webp" width="768" height="130" alt="ADONIS" loading="lazy" decoding="async" />
+    </a>
+    <p class="site-footer__warn">Самолікування може бути шкідливим для вашого здоров'я.</p>
+    <p class="site-footer__copy">© ADONIS, мережа медичних центрів, з 1997 року</p>
+  </div>
+</footer>
+
+<!-- Mobile channel bar (R-002): slides in after the first screen; no Viber until the link is confirmed. -->
+<div class="callbar" data-rec="R-002" data-callbar>
+  <a class="btn btn--call" href={PHONE_MAIN.href}><Icon name="phone" />Подзвонити</a>
+  <a class="btn btn--line callbar__tg" href={TELEGRAM.href} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+</div>
+
+<style>
+  .site-footer { background: var(--color-surface); border-top: 1px solid var(--color-river); }
+  .site-footer__row { display: grid; gap: var(--s-2); padding-block: var(--s-4); font-size: var(--fs-6); color: var(--color-muted); }
+  .site-footer__logo { display: inline-flex; align-items: center; min-height: var(--h-chip); justify-self: start; }
+  .site-footer__logo img { height: 22px; width: auto; }
+  .site-footer__warn { color: var(--color-text); font-weight: 500; }
+  @media (min-width: 1024px) {
+    .site-footer__row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-5); }
+  }
+
+  .callbar { display: none; }
+  @media (max-width: 767px) {
+    .site-footer { padding-bottom: calc(var(--h-primary) + var(--s-3) + env(safe-area-inset-bottom)); }
+    .callbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: grid; grid-template-columns: 3fr 2fr; gap: var(--s-1);
+      padding: var(--s-1) var(--space) calc(var(--s-1) + env(safe-area-inset-bottom));
+      background: var(--color-bg); border-top: 1px solid var(--color-river);
+      transition: transform 240ms var(--ease-out), visibility 0s linear 0s;
+    }
+    .callbar .btn { width: 100%; min-height: var(--h-secondary); }
+    .callbar__tg { background: var(--color-bg); }
+  }
+  @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    .callbar { transition: none; }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-callbar]");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry) bar.classList.toggle("is-tucked", entry.isIntersecting);
+    }, { threshold: 0 }).observe(hero);
+  }
+</script>

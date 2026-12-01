@@ -1,0 +1,42 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { PHONE_MAIN } from "../data/site";
+// Names, photos and specialities of doctors are not confirmed for the demo (concept §5.3, W-F010):
+// a typographic block without names, the catalogue is a FutureLink.
+---
+<section id="likari" class="section likari" aria-labelledby="likari-title">
+  <div class="container likari__grid">
+    <h2 id="likari-title" class="h2 likari__h2">Лікарі</h2>
+    <div class="likari__body">
+      <p class="likari__statement">Лікаря під ваш запит підбере контакт-центр.</p>
+      <p class="lead">Скажіть оператору, що вас турбує і в якій частині міста вам зручніше, — він запропонує лікаря потрібного напряму і найближчу філію.</p>
+      <div class="likari__actions">
+        <FutureLink>Усі лікарі</FutureLink>
+        <FutureLink>Пошук лікаря за напрямом і філією</FutureLink>
+      </div>
+    </div>
+    <a class="likari__call nowrap" href={PHONE_MAIN.href}>
+      <span class="likari__call-label"><Icon name="phone" />Контакт-центр підбере лікаря</span>
+      <span class="likari__call-num">{PHONE_MAIN.label}</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .likari__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3) var(--gutter); }
+  .likari__statement { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-3); line-height: 1.15; letter-spacing: -0.01em; max-width: 20ch; margin-bottom: var(--s-2); }
+  .likari__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); margin-top: var(--s-3); }
+  .likari__call { display: grid; gap: var(--s-1); text-decoration: none; color: var(--color-text); border-top: 1px solid var(--color-river); padding-top: var(--s-2); }
+  .likari__call-label { display: inline-flex; align-items: center; gap: var(--s-1); font-size: var(--fs-6); color: var(--color-muted); }
+  .likari__call-label :global(svg) { width: 18px; height: 18px; color: var(--color-primary); }
+  .likari__call-num { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.75rem, 8vw, 2.5rem); line-height: 1; letter-spacing: -0.02em; color: var(--color-primary); }
+  .likari__call:hover .likari__call-num { text-decoration: underline; text-underline-offset: 0.12em; }
+  @media (min-width: 1024px) {
+    .likari__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid var(--color-text); padding-top: var(--s-4); }
+    .likari__h2 { grid-column: 1 / span 3; }
+    .likari__body { grid-column: 4 / span 5; }
+    .likari__call { grid-column: 9 / span 4; align-self: end; border-top: 0; border-left: 1px solid var(--color-river); padding: 0 0 0 var(--s-3); }
+    .likari__call-num { font-size: clamp(1.75rem, 0.6rem + 2.2vw, 2.75rem); }
+  }
+</style>

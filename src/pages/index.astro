@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Napriamy from "../components/Napriamy.astro";
+import Filii from "../components/Filii.astro";
+import ProAdonis from "../components/ProAdonis.astro";
+import Likari from "../components/Likari.astro";
+import Zapys from "../components/Zapys.astro";
+import Doslidzhennia from "../components/Doslidzhennia.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import { BRANCHES, SOCIALS } from "../data/site";
+
+// H1 — verbatim from design/concept.md (veon-concept). Sections order — veon-concept `sections`.
+const H1 = "Медичні центри ADONIS для дорослих і дітей у Києві та області";
+const title = "Медичні центри ADONIS у Києві та області — для дорослих і дітей";
+const description = "Мережа медичних центрів ADONIS з 1997 року: 89 напрямів, власна лабораторія, хірургічний стаціонар. Філії на обох берегах Києва та в області. Запис: 0 800 707 707.";
+
+const hoursSpec: Record<string, { days: string[]; opens: string; closes: string }[]> = {
+  "filia-podil": [
+    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:00", closes: "20:00" },
+    { days: ["Sunday"], opens: "09:00", closes: "17:00" },
+  ],
+  "filia-osokorky": [
+    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
+    { days: ["Saturday"], opens: "09:00", closes: "18:00" },
+    { days: ["Sunday"], opens: "09:00", closes: "15:00" },
+  ],
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalOrganization",
+  name: "ADONIS",
+  telephone: "+380800707707",
+  foundingDate: "1997",
+  areaServed: ["Київ", "Київська область"],
+  sameAs: SOCIALS.map((s) => s.href),
+  department: BRANCHES.map((b) => ({
+    "@type": "MedicalClinic",
+    name: `ADONIS — ${b.title}`,
+    telephone: "+380800707707",
+    address: { "@type": "PostalAddress", streetAddress: b.street, addressLocality: b.city, addressCountry: "UA" },
+    ...(hoursSpec[b.id] ? { openingHoursSpecification: hoursSpec[b.id]!.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.days, opens: h.opens, closes: h.closes })) } : {}),
+  })),
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="R-010">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero h1={H1} />
+  <Napriamy />
+  <Filii />
+  <ProAdonis />
+  <Likari />
+  <Zapys />
+  <Doslidzhennia />
+  <Kontakty />
+  <Footer slot="footer" />
+</Base>

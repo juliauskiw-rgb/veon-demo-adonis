@@ -1,0 +1,29 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { PHONE_MAIN } from "../data/site";
+// company.business_lines[6]: «Клінічне дослідження для пацієнтів із виразковим колітом» (home-mobile-fold.png).
+---
+<section id="doslidzhennia" class="doslid section--surface" aria-labelledby="doslid-title">
+  <div class="container doslid__row">
+    <div class="doslid__text">
+      <h2 id="doslid-title" class="doslid__h2">Клінічні дослідження</h2>
+      <p class="doslid__lead">В ADONIS триває набір пацієнтів із виразковим колітом для участі в клінічному дослідженні.</p>
+    </div>
+    <div class="doslid__actions">
+      <a class="btn btn--line-strong" href={PHONE_MAIN.href}><Icon name="phone" />Дізнатися про участь</a>
+      <FutureLink>Детальніше про дослідження</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .doslid { padding-block: var(--s-5); border-bottom: 1px solid var(--color-river); }
+  .doslid__row { display: grid; gap: var(--s-3); }
+  .doslid__h2 { font-size: var(--fs-4); }
+  .doslid__lead { margin-top: var(--s-1); font-size: var(--fs-5); max-width: 40em; }
+  .doslid__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
+  @media (min-width: 1024px) {
+    .doslid__row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-5); }
+  }
+</style>

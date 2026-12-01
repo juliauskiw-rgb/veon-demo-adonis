@@ -1,0 +1,130 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NAV, PHONE_MAIN, TELEGRAM } from "../data/site";
+---
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="logo" href="#top" aria-label="ADONIS — на початок сторінки">
+      <img src="/img/adonis-logo.webp" width="768" height="130" alt="ADONIS" fetchpriority="high" decoding="async" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи головної">
+      <ul role="list">
+        {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><FutureLink arrow={false}>Ціни</FutureLink></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-phone" href={PHONE_MAIN.href} aria-label={`Подзвонити в контакт-центр ${PHONE_MAIN.label}`} data-rec="R-002,R-012">
+        <Icon name="phone" />
+        <span class="header-phone__num">{PHONE_MAIN.label}</span>
+      </a>
+      <a class="btn btn--line btn--sm header-book" href="#zapys">Записатися</a>
+      <button class="menu-toggle" type="button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false">
+        <Icon name="menu" size={24} />
+        <span class="visually-hidden">Відкрити меню</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="site-menu" class="menu" popover="auto" aria-label="Меню">
+    <div class="menu__top container">
+      <a class="logo" href="#top" aria-label="ADONIS — на початок сторінки" data-menu-link>
+        <img src="/img/adonis-logo.webp" width="768" height="130" alt="ADONIS" loading="lazy" decoding="async" />
+      </a>
+      <button class="menu-toggle" type="button" popovertarget="site-menu" popovertargetaction="hide">
+        <Icon name="close" size={24} />
+        <span class="visually-hidden">Закрити меню</span>
+      </button>
+    </div>
+    <nav class="container menu__nav" aria-label="Розділи головної (меню)">
+      <ul role="list">
+        {NAV.map((item) => <li><a href={item.href} data-menu-link>{item.label}</a></li>)}
+        <li><FutureLink arrow={false}>Ціни</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="container menu__actions">
+      <a class="btn btn--call nowrap" href={PHONE_MAIN.href}><Icon name="phone" />Подзвонити {PHONE_MAIN.label}</a>
+      <a class="btn btn--line" href={TELEGRAM.href} rel="noopener" target="_blank"><Icon name="telegram" />Написати в Telegram</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-river); }
+  .site-header__row { display: flex; align-items: center; gap: var(--s-3); min-height: var(--header-h); }
+  .logo { display: inline-flex; align-items: center; min-height: var(--h-chip); flex: none; border-radius: var(--radius); }
+  .logo img { width: auto; height: 26px; }
+  .site-nav { margin-inline: auto; }
+  .site-nav ul { display: flex; align-items: center; gap: clamp(var(--s-2), 1.4vw, var(--s-3)); }
+  .site-nav a { display: inline-flex; align-items: center; min-height: var(--h-chip); font-size: var(--fs-6); font-weight: 500; text-decoration: none; color: var(--color-text); background-image: linear-gradient(currentColor, currentColor); background-size: 0 1.5px; background-position: 0 75%; background-repeat: no-repeat; transition: background-size var(--dur-fast) var(--ease-out); }
+  .site-nav a:hover { background-size: 100% 1.5px; }
+  .site-nav :global(.future-link) { font-size: var(--fs-6); font-weight: 500; }
+  .site-header__actions { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
+  .site-nav + .site-header__actions { margin-left: 0; }
+  .header-phone { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--h-chip); font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; letter-spacing: 0.01em; text-decoration: none; color: var(--color-text); white-space: nowrap; }
+  .header-phone :global(svg) { color: var(--color-primary); }
+  .header-phone:hover .header-phone__num { text-decoration: underline; }
+  .menu-toggle { display: none; align-items: center; justify-content: center; width: var(--h-secondary); height: var(--h-secondary); border: 0; background: transparent; border-radius: var(--radius); cursor: pointer; color: var(--color-text); }
+  .menu-toggle:hover { background: var(--color-surface); }
+
+  @media (max-width: 1199px) {
+    .site-nav { display: none; }
+    .site-header__actions,
+    .site-nav + .site-header__actions { margin-left: auto; }
+    .menu-toggle { display: inline-flex; }
+  }
+  @media (max-width: 767px) {
+    .logo img { height: 22px; }
+    .header-book { display: none; }
+    .header-phone { width: var(--h-secondary); height: var(--h-secondary); justify-content: center; border-radius: var(--radius); background: var(--color-surface); }
+    .header-phone__num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .site-header__actions { gap: var(--s-1); }
+  }
+
+  /* Full-screen menu (popover: opens without JS, Esc closes natively) */
+  .menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0 0 var(--s-4); border: 0; background: var(--color-bg); color: var(--color-text); overflow-y: auto; box-shadow: 0 8px 32px var(--color-scrim); }
+  .menu:popover-open { display: flex; flex-direction: column; }
+  .menu::backdrop { background: var(--color-scrim); }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); border-bottom: 1px solid var(--color-river); }
+  .menu__top .menu-toggle { display: inline-flex; }
+  .menu__nav { padding-block: var(--s-3); }
+  .menu__nav a, .menu__nav :global(.future-link) { display: flex; align-items: center; min-height: 56px; font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--color-surface); }
+  .menu__nav :global(.future-link) { color: var(--color-muted); }
+  .menu__nav :global(.future-link__note) { bottom: auto; top: 100%; font-family: var(--font-body); }
+  .menu__actions { display: grid; gap: var(--s-2); margin-top: auto; padding-top: var(--s-3); }
+  .menu__actions .btn { width: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu:popover-open { animation: menu-in 220ms var(--ease-out); }
+    @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+
+<script>
+  const menu = document.getElementById("site-menu");
+  const toggle = document.querySelector<HTMLButtonElement>(".site-header__actions .menu-toggle");
+  if (menu && toggle && "showPopover" in menu) {
+    menu.addEventListener("toggle", (e) => {
+      const open = (e as ToggleEvent).newState === "open";
+      toggle.setAttribute("aria-expanded", String(open));
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      if (open) menu.querySelector<HTMLElement>(".menu__nav a")?.focus();
+      else toggle.focus({ preventScroll: true });
+    });
+    menu.querySelectorAll<HTMLAnchorElement>("[data-menu-link]").forEach((a) =>
+      a.addEventListener("click", () => menu.hidePopover()),
+    );
+    // Focus trap inside the open menu
+    menu.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const items = [...menu.querySelectorAll<HTMLElement>("a[href], button, [tabindex='0']")].filter((el) => el.offsetParent !== null);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+</script>

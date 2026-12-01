@@ -1,0 +1,191 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, TELEGRAM, byBank, type Branch } from "../data/site";
+
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+// Lines for a calm three-line H1 on desktop; the text itself stays exactly h1 (veon-concept).
+const split = ["Медичні центри ADONIS", "для дорослих і дітей", "у Києві та області"];
+const lines = split.join(" ") === h1 ? split : [h1];
+
+const right = byBank("right");
+const left = byBank("left");
+const region = byBank("region");
+const order = ["filia-podil", "filia-livoberezhna", "filia-zhylianska", "filia-osokorky", "filia-borshchahivka", "filia-obukhiv"];
+const idx = (b: Branch) => order.indexOf(b.id);
+const meta = (b: Branch) => b.metro ?? (b.bank === "region" ? b.street : b.street);
+const name = (b: Branch) => (b.id === "filia-osokorky" ? "Осокорки · ADONIS FAMILY" : b.district);
+
+const quick = [
+  { href: "#napr-doroslym", label: "Дорослим" },
+  { href: "#napr-ditiam", label: "Дітям" },
+  { href: "#napr-analizy", label: "Аналізи й діагностика" },
+  { href: "#napr-khirurhiia", label: "Хірургія" },
+];
+---
+<section id="hero" class="hero" data-rec="R-001,R-011" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__left">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title">{lines.map((l, i) => <><span class="hero__line">{l}</span>{i < lines.length - 1 && " "}</>)}</h1>
+      <p class="hero__sub">З 1997 року. 89 медичних напрямів, власна лабораторія і хірургічний стаціонар — в одній мережі на обох берегах Дніпра.</p>
+      <div class="hero__actions">
+        <a class="btn btn--call hero__call nowrap" href={PHONE_MAIN.href}><Icon name="phone" />Подзвонити {PHONE_MAIN.label}</a>
+        <a class="btn btn--line hero__tg" href={TELEGRAM.href} rel="noopener" target="_blank"><Icon name="telegram" />Telegram</a>
+      </div>
+      <p class="hero__hint">Оператор контакт-центру підбере лікаря і найближчу філію.</p>
+    </div>
+
+    <nav class="hero__quick" aria-label="Швидкий вибір напряму" data-rec="R-004">
+      <p class="hero__quick-label">Швидкий вибір</p>
+      <ul role="list">
+        {quick.map((q) => <li><a class="chip" href={q.href}>{q.label}</a></li>)}
+      </ul>
+    </nav>
+    </div>
+
+    <div class="hero__map map" role="group" aria-labelledby="map-title" data-rec="R-006">
+      <p id="map-title" class="visually-hidden">Філії ADONIS на схемі Києва: правий берег, лівий берег і Київська область</p>
+      <svg class="map__river map__river--v" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M58 -10 V150 L38 210 V380 L60 440 V610" />
+      </svg>
+      <svg class="map__river map__river--h" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M-10 22 H110 L140 12 H250 L280 26 H410" />
+      </svg>
+      <p class="map__river-name" aria-hidden="true">Дніпро</p>
+
+      <div class="map__bank map__bank--right">
+        <p class="map__label">Правий берег</p>
+        <ul role="list">
+          {right.map((b) => (
+            <li style={`--i:${idx(b)}`}><a class="pin" href={`#${b.id}`} aria-label={`Філія ${name(b)} — перейти до картки`}><span class="pin__dot" aria-hidden="true"></span><span class="pin__text"><span class="pin__name">{name(b)}</span><span class="pin__meta">{meta(b)}</span></span></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="map__bank map__bank--left">
+        <p class="map__label">Лівий берег</p>
+        <ul role="list">
+          {left.map((b) => (
+            <li style={`--i:${idx(b)}`}><a class="pin" href={`#${b.id}`} aria-label={`Філія ${name(b)} — перейти до картки`}><span class="pin__dot" aria-hidden="true"></span><span class="pin__text"><span class="pin__name">{name(b)}</span><span class="pin__meta">{meta(b)}</span></span></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="map__bank map__bank--region">
+        <p class="map__label">Київська область</p>
+        <ul role="list">
+          {region.map((b) => (
+            <li style={`--i:${idx(b)}`}><a class="pin" href={`#${b.id}`} aria-label={`Філія ${name(b)} — перейти до картки`}><span class="pin__dot" aria-hidden="true"></span><span class="pin__text"><span class="pin__name">{name(b)}</span><span class="pin__meta">{meta(b)}</span></span></a></li>
+          ))}
+        </ul>
+      </div>
+      <p class="map__note" aria-hidden="true">схема, не в масштабі</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--s-3) var(--s-5); }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "map" "quick";
+    gap: var(--s-4) var(--gutter);
+  }
+  .hero__left { display: contents; }
+  .hero__copy { grid-area: copy; }
+  .hero__map { grid-area: map; }
+  .hero__quick { grid-area: quick; }
+
+  .hero__title { font-size: var(--fs-1); max-width: 13em; }
+  @media (min-width: 1024px) { .hero__line { display: block; } .hero__title { font-size: min(var(--fs-1), 4.3vw); } }
+  .hero__sub { margin-top: var(--s-3); font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem); color: var(--color-muted); max-width: 36em; }
+  .hero__actions { display: grid; grid-template-columns: 1fr; gap: var(--s-2); margin-top: var(--s-4); }
+  .hero__call { width: 100%; }
+  .hero__tg { width: 100%; }
+  .hero__hint { margin-top: var(--s-2); font-size: var(--fs-6); color: var(--color-muted); }
+  .hero__quick-label { font-size: var(--fs-6); font-weight: 600; color: var(--color-muted); margin-bottom: var(--s-1); }
+  .hero__quick ul { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+
+  /* ---------- Scheme: mobile first (horizontal river) ---------- */
+  .map {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "right" "river" "left" "region" "note";
+    row-gap: var(--s-1);
+  }
+  .map__bank--right { grid-area: right; }
+  .map__bank--left { grid-area: left; }
+  .map__bank--region { grid-area: region; margin-top: var(--s-2); padding-top: var(--s-2); border-top: 1px dashed var(--color-river); }
+  .map__river--h { grid-area: river; width: 100%; height: 40px; overflow: hidden; }
+  .map__river--v { display: none; }
+  .map__river path { fill: none; stroke: var(--color-river); stroke-width: var(--river-w); stroke-linejoin: round; stroke-linecap: butt; vector-effect: non-scaling-stroke; }
+  .map__river-name { grid-area: river; align-self: center; justify-self: end; margin-right: var(--s-2); font-size: 0.8125rem; font-weight: 600; color: var(--color-primary-strong); position: relative; }
+  .map__label { font-size: var(--fs-6); font-weight: 600; color: var(--color-muted); margin-bottom: 0.125rem; }
+  .map__bank ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-2); }
+  .map__note { grid-area: note; font-size: 0.75rem; color: var(--color-muted); margin-top: var(--s-1); }
+
+  .pin { display: inline-flex; align-items: flex-start; gap: 0.625rem; min-height: var(--h-chip); padding-block: 0.375rem; text-decoration: none; color: var(--color-text); }
+  .pin__dot { flex: none; width: 12px; height: 12px; margin-top: 0.4em; background: var(--color-primary); transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .pin__text { display: grid; line-height: 1.25; min-width: 0; }
+  .pin__name { font-weight: 600; font-size: var(--fs-6); }
+  .pin__meta { font-size: 0.8125rem; color: var(--color-muted); }
+  .pin:hover .pin__name, .pin:focus-visible .pin__name { text-decoration: underline; text-underline-offset: 0.2em; }
+  .pin:hover .pin__dot { background: var(--color-action); transform: rotate(45deg); }
+
+  @media (min-width: 640px) {
+    .hero__actions { grid-template-columns: auto auto; justify-content: start; }
+    .hero__call, .hero__tg { width: auto; }
+  }
+
+  /* ---------- Desktop: text on the right bank, river runs top to bottom ---------- */
+  @media (min-width: 1024px) {
+    .hero { padding-block: 0; }
+    .hero__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas: none;
+      min-height: max(640px, calc(100svh - var(--header-h)));
+    }
+    .hero__left { display: flex; flex-direction: column; gap: var(--s-4); grid-column: 1 / span 7; grid-row: 1; align-self: center; padding-block: var(--s-5); }
+    .hero__map { grid-area: auto; grid-column: 8 / -1; grid-row: 1; }
+    .hero__actions { margin-top: var(--s-4); }
+    .hero__quick-label { margin-bottom: var(--s-2); }
+
+    .map {
+      grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+      grid-template-rows: var(--s-5) auto auto 1fr auto auto;
+      grid-template-areas: none;
+      row-gap: 0;
+      padding-bottom: var(--s-3);
+    }
+    .map__river--h { display: none; }
+    .map__river--v { display: block; grid-column: 2; grid-row: 1 / -1; width: 100%; height: 100%; overflow: visible; }
+    .map__river-name { grid-column: 2; grid-row: 4; justify-self: center; align-self: center; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .map__bank ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .map__bank--right { grid-column: 1; grid-row: 2 / 5; text-align: right; }
+    .map__bank--right .pin { flex-direction: row-reverse; }
+    .map__bank--right li:nth-child(1) { margin-top: var(--s-3); }
+    .map__bank--right li:nth-child(2) { margin-top: var(--s-6); margin-right: var(--s-4); }
+    .map__bank--left { grid-column: 3; grid-row: 3 / 5; padding-top: var(--s-5); }
+    .map__bank--left li:nth-child(1) { margin-left: var(--s-1); }
+    .map__bank--left li:nth-child(2) { margin-top: var(--s-6); margin-left: var(--s-3); }
+    .map__bank--region { grid-column: 1; grid-row: 5; margin-top: var(--s-4); padding-top: var(--s-2); border-top: 1px dashed var(--color-river); }
+    .map__bank--region li:nth-child(2) { margin-left: var(--s-4); }
+    .map__note { grid-column: 3; grid-row: 6; align-self: end; justify-self: end; }
+    .pin__name { font-size: 1rem; }
+  }
+
+  /* ---------- Motion #1: river flows in, pins appear one by one. Text is static (LCP). ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .map__river--h { animation: flow-x 500ms var(--ease-out) 150ms both; }
+    .map__river--v { animation: flow-y 700ms var(--ease-out) 150ms both; }
+    .map__bank li { animation: pin-in 380ms var(--ease-out) both; animation-delay: calc(450ms + var(--i, 0) * 60ms); }
+    @keyframes flow-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes flow-y { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes pin-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+    .map__bank li { animation-delay: 0ms; animation-duration: 300ms; }
+  }
+</style>

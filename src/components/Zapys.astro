@@ -1,0 +1,45 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, TELEGRAM } from "../data/site";
+---
+<section id="zapys" class="section zapys" data-rec="R-012" aria-labelledby="zapys-title">
+  <div class="container zapys__grid">
+    <div class="zapys__main">
+      <h2 id="zapys-title" class="h2">Як записатися</h2>
+      <a class="zapys__phone" href={PHONE_MAIN.href}><span class="visually-hidden">Подзвонити в контакт-центр: </span>{PHONE_MAIN.label}</a>
+      <p class="zapys__phone-note">Контакт-центр ADONIS — головний номер для запису в усі філії.</p>
+      <div class="zapys__channels">
+        <a class="btn btn--call" href={PHONE_MAIN.href}><Icon name="phone" />Подзвонити</a>
+        <a class="btn btn--line" href={TELEGRAM.href} target="_blank" rel="noopener"><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+    </div>
+    <div class="zapys__side">
+      <h3 class="zapys__h3">Що буде далі</h3>
+      <p>Оператор уточнить, що вас турбує, і запропонує лікаря, філію та час прийому. Вартість консультації теж підкаже контакт-центр.</p>
+      <ul class="zapys__future" role="list">
+        <li><FutureLink note="Онлайн-запис з'явиться в повній версії сайту">Онлайн-запис з вибором лікаря і часу</FutureLink></li>
+        <li><FutureLink>Ціни на послуги</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .zapys__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5) var(--gutter); }
+  .zapys__phone { display: inline-block; margin-top: var(--s-4); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-phone); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; color: var(--color-text); }
+  .zapys__phone:hover { color: var(--color-primary-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+  .zapys__phone-note { margin-top: var(--s-2); color: var(--color-muted); }
+  .zapys__channels { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); margin-top: var(--s-4); }
+  .zapys__side { display: grid; gap: var(--s-2); align-content: start; padding-top: var(--s-3); border-top: 1px solid var(--color-river); max-width: 40em; }
+  .zapys__h3 { font-size: var(--fs-4); }
+  .zapys__future { display: grid; gap: 0; margin-top: var(--s-1); }
+  @media (min-width: 640px) {
+    .zapys__channels { grid-template-columns: repeat(2, minmax(0, max-content)); }
+  }
+  @media (min-width: 1024px) {
+    .zapys__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+    .zapys__main { grid-column: 1 / span 7; }
+    .zapys__side { grid-column: 9 / -1; border-top: 0; border-left: 1px solid var(--color-river); padding: 0 0 0 var(--s-4); }
+  }
+</style>

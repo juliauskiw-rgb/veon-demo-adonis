@@ -1,0 +1,103 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { PHONE_MAIN } from "../data/site";
+
+// Examples are only those confirmed on the client's own site/photos:
+// Терапія, Ультразвукова діагностика, Педіатрія — signage on the Osokorky facade photo (client material);
+// Кардіологія — direction page measured in the audit (M-015); Гінекологія, Пластична хірургія, Репродуктологія — price pages (W-F005);
+// власна лабораторія, хірургічний стаціонар, ADONIS FAMILY — company.business_lines.
+const adult = ["Терапія", "Кардіологія", "Сімейна медицина"];
+const groups = [
+  { id: "napr-ditiam", title: "Дітям і родині", items: ["Педіатрія", "Центр здоров'я сім'ї ADONIS FAMILY"], where: "Осокорки, лівий берег", whereHref: "#filia-osokorky", cls: "g-kids" },
+  { id: "napr-zhinkam", title: "Жіноче здоров'я", items: ["Гінекологія", "Репродуктологія"], where: "Найближчу філію підкаже оператор", cls: "g-women" },
+  { id: "napr-analizy", title: "Аналізи й діагностика", items: ["Власна лабораторія", "Ультразвукова діагностика"], where: "Найближчу філію підкаже оператор", cls: "g-lab" },
+  { id: "napr-khirurhiia", title: "Хірургія і стаціонар", items: ["Хірургія", "Хірургічний стаціонар", "Пластична хірургія"], where: "Поділ, правий берег", whereHref: "#filia-podil", cls: "g-surgery" },
+];
+---
+<section id="napriamy" class="section napriamy" data-rec="R-004" aria-labelledby="napriamy-title">
+  <div class="container">
+    <div class="napriamy__head">
+      <h2 id="napriamy-title" class="h2">Що вас турбує</h2>
+      <p class="lead">Почніть із групи напрямів: оператор контакт-центру підбере лікаря саме під ваш запит.</p>
+    </div>
+
+    <div class="mosaic">
+      <article id="napr-doroslym" class="group group--adult target-flash" aria-labelledby="g-adult-t">
+        <h3 id="g-adult-t" class="group__title">Дорослим</h3>
+        <ul class="adult-list" role="list">
+          {adult.map((a) => <li>{a}</li>)}
+        </ul>
+        <p class="group__total">Усього в ADONIS — <strong>89 медичних напрямів</strong> для дорослих і дітей.</p>
+        <p class="group__where">Найближчу філію підкаже оператор</p>
+        <FutureLink class="group__more">Усі 89 напрямів</FutureLink>
+      </article>
+
+      {groups.map((g) => (
+        <article id={g.id} class:list={["group", g.cls, "target-flash"]} aria-labelledby={`${g.id}-t`}>
+          <h3 id={`${g.id}-t`} class="group__title">{g.title}</h3>
+          <ul class="group__items" role="list">{g.items.map((i) => <li>{i}</li>)}</ul>
+          {g.whereHref
+            ? <a class="group__where group__where--link" href={g.whereHref}>{g.where}</a>
+            : <p class="group__where">{g.where}</p>}
+          <FutureLink class="group__more">Сторінка групи</FutureLink>
+        </article>
+      ))}
+    </div>
+
+    <p class="napriamy__help">
+      <span>Не знайшли свій напрям? Оператор підбере лікаря.</span>
+      <a class="arrow-link" href={PHONE_MAIN.href}><Icon name="phone" />{PHONE_MAIN.label}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .napriamy__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .mosaic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--color-text); }
+  .group { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-3) 0 var(--s-3); border-bottom: 1px solid var(--color-river); }
+  .group__title { font-size: var(--fs-4); }
+  .group__items { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); color: var(--color-text); }
+  .group__items li:not(:last-child)::after { content: "·"; margin-left: var(--s-2); color: var(--color-muted); }
+  .group__where { font-size: var(--fs-6); color: var(--color-muted); margin-top: var(--s-1); display: flex; align-items: center; gap: var(--s-1); }
+  .group__where::before { content: ""; width: 10px; height: 10px; background: var(--color-primary); flex: none; }
+  .group__where--link { color: var(--color-primary-strong); font-weight: 500; text-decoration: none; min-height: var(--h-chip); margin-top: 0; white-space: nowrap; }
+  .group__where--link:hover { text-decoration: underline; }
+  .group :global(.group__more) { align-self: flex-start; font-size: var(--fs-6); }
+
+  .group--adult { gap: var(--s-2); }
+  .group--adult .group__title { font-size: var(--fs-3); color: var(--color-primary); }
+  .adult-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1) var(--s-4); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-3); line-height: 1.15; letter-spacing: -0.01em; }
+  .group__total { color: var(--color-muted); max-width: 34em; }
+  .group__total strong { color: var(--color-text); font-weight: 600; }
+
+  .napriamy__help { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); margin-top: var(--s-4); font-size: var(--fs-5); }
+  .napriamy__help .arrow-link { font-family: var(--font-display); font-size: var(--fs-4); }
+  .napriamy__help :global(svg) { width: 22px; height: 22px; }
+
+  @media (min-width: 640px) {
+    .adult-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 768px) {
+    .napriamy__head { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; column-gap: var(--gutter); }
+    .napriamy__head .h2 { grid-column: 1 / span 6; }
+    .napriamy__head .lead { grid-column: 7 / -1; }
+    .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .group--adult { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .mosaic { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto auto; border-top: 0; }
+    .group { padding: var(--s-3) var(--s-2) var(--s-4); border: 0; border-top: 1px solid var(--color-text); }
+    .group--adult { grid-column: 1 / span 6; grid-row: 1 / span 3; padding: var(--s-4) var(--s-4) var(--s-4) 0; border-right: 1px solid var(--color-river); }
+    .g-kids { grid-column: 7 / span 3; grid-row: 1 / span 2; }
+    .g-women { grid-column: 10 / span 3; grid-row: 1; }
+    .g-lab { grid-column: 10 / span 3; grid-row: 2 / span 2; }
+    .g-surgery { grid-column: 7 / span 3; grid-row: 3; }
+    .g-kids, .g-surgery { border-right: 1px solid var(--color-river); }
+    .g-kids { background: var(--color-surface); border-top-color: var(--color-primary); }
+    .group__items { flex-direction: column; gap: 0.25rem; }
+    .group__items li:not(:last-child)::after { content: none; }
+    .group :global(.group__more) { margin-top: auto; padding-top: var(--s-2); }
+    .adult-list { font-size: clamp(1.75rem, 1rem + 1.4vw, 2.5rem); row-gap: var(--s-2); margin-block: var(--s-2) var(--s-3); }
+  }
+</style>

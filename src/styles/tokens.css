@@ -1,0 +1,72 @@
+/* Hallmark · theme: custom · job: book · idea: "Одна мережа на обох берегах Дніпра: від потреби до найближчих дверей ADONIS" · vibe: "спокійний, ясний, київський, точний, людяний" · paper: #FFFFFF light · ink: #13241E · accent: #A84F2A (call only), brand #2E7360 · faces: Fixel Display / Fixel Text · hero: текст на правому березі, схема Дніпра з шістьма філіями як навігація · posture: light/grotesk-sans/warm · nav: 6 якорів + Ціни (FutureLink) · footer: світлий, філії за берегами */
+/* Hallmark · waive 7b · surface: absolute, paper #FFFFFF light, ink #13241E · clinic paper stays clean white light: concept 5.1 rejects cream paper and grey, medical clarity first */
+/* Hallmark · waive 39b · call button 56px, secondary 48px, chip 44px · concept 5.8 sets the single call action at 56px so the phone call stays the one obvious target on every screen */
+/* Hallmark · waive 44c · hero: river scheme fills the first screen height · concept hero puts the Dnipro river scheme with six branches top to bottom as navigation; the text sits beside it on the right bank, so the centres differ by design of the scheme */
+/* Source of every value — design/concept.md §5.1, §5.5, §5.8, §8.7. */
+:root {
+  /* Colour roles (concept §8.7) */
+  --color-bg: #FFFFFF;
+  --color-surface: #EDF3F0;
+  --color-river: #CFE2DA;
+  --color-text: #13241E;
+  --color-muted: #4A5C55;
+  --color-primary: #2E7360;
+  --color-primary-strong: #1C4A3D;
+  --color-logo: #367F6A;
+  --color-action: #A84F2A;
+  --color-action-hover: #8F4222;
+  --color-on-fill: #FFFFFF;
+  --color-accent: var(--color-action);
+  --color-scrim: rgb(19 36 30 / 0.14);
+
+  /* Type (Fixel, MacPaw, SIL OFL 1.1 — public/fonts/OFL.txt) */
+  --font-display: "Fixel Display", "Fixel Fallback", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Fixel Fallback", system-ui, sans-serif;
+  /* Scale desktop/mobile: 64/34 · 44/28 · 32/24 · 24/20 · 18/17 · 15/14 */
+  --fs-1: clamp(2.125rem, 1.36rem + 3.4vw, 4rem);
+  --fs-2: clamp(1.75rem, 1.34rem + 1.8vw, 2.75rem);
+  --fs-3: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --fs-4: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --fs-5: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+  --fs-6: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --fs-phone: clamp(2.25rem, 1.4rem + 3.8vw, 4rem);
+  --lh-display: 1.05;
+  --lh-h3: 1.25;
+  --lh-text: 1.55;
+  --measure: 68ch;
+
+  /* Space: base 8 → 8 · 16 · 24 · 40 · 64 · 104 · 160 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+  --s-7: 10rem;
+  --section-y: clamp(4rem, 2.8rem + 4.6vw, 7rem);
+
+  /* Grid: 12 cols, container 1320, margins 60/20, gutter 24/16 */
+  --container: 1320px;
+  --space: clamp(1.25rem, 0.1rem + 4.6vw, 3.75rem);
+  --gutter: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+  --header-h: 72px;
+
+  /* Shape */
+  --radius: 4px;
+  --river-w: 44px;
+
+  /* Controls */
+  --h-primary: 56px;
+  --h-secondary: 48px;
+  --h-chip: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 160ms;
+  --dur: 600ms;
+  --dur-slow: 900ms;
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: 60px; --river-w: 28px; }
+}

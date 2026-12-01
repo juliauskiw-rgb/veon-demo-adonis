@@ -1,0 +1,13 @@
+---
+// Functional line icons only (concept §5.6): 1.75 px stroke, currentColor, decorative (aria-hidden).
+type Name = "phone" | "telegram" | "route" | "menu" | "close";
+interface Props { name: Name; size?: number; }
+const { name, size = 20 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === "phone" && <path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a1.8 1.8 0 0 1-1.9 1.8A16.6 16.6 0 0 1 3.2 5.4 1.8 1.8 0 0 1 5 3.5Z" />}
+  {name === "telegram" && <path d="M21 4 3 11.2l6.3 2.2L18 7.5l-6.7 7.2.3 5.3 3-3.6 4 3.1L21 4Z" />}
+  {name === "route" && <><circle cx="6" cy="18" r="2.2" /><circle cx="18" cy="6" r="2.2" /><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8" /></>}
+  {name === "menu" && <path d="M4 7h16M4 12h16M4 17h16" />}
+  {name === "close" && <path d="M6 6l12 12M18 6 6 18" />}
+</svg>

@@ -1,0 +1,56 @@
+---
+import FutureLink from "./FutureLink.astro";
+// Facts: W-F001 (since 1997), W-F002 (89 directions), company.business_lines[1–2, 5].
+// Accreditation (W-F009) is NOT shown until the client confirms the exact wording (concept §8.6).
+const stops = ["Діагностика", "Лабораторія", "Лікування", "Хірургічний стаціонар"];
+---
+<section id="pro-adonis" class="section section--surface pro" data-rec="R-005,R-009" aria-labelledby="pro-title">
+  <div class="container pro__grid">
+    <h2 id="pro-title" class="pro__h2">Чому ADONIS</h2>
+    <p class="pro__statement">З 1997 року — діагностика, власна лабораторія, лікування і хірургічний стаціонар в одній мережі.</p>
+
+    <ol class="cycle" role="list" aria-label="Повний цикл в одній мережі" data-reveal>
+      {stops.map((s, i) => <li style={`--i:${i}`}><span class="cycle__dot" aria-hidden="true"></span><span class="cycle__label">{s}</span></li>)}
+    </ol>
+
+    <div class="pro__facts">
+      <p class="pro__fact">Лікарі ADONIS ведуть прийом за <strong class="pro__num">89</strong> медичними напрямами — для дорослих і дітей.</p>
+      <p class="pro__fact pro__fact--small">У складі мережі також працює власна лабораторія стовбурових клітин.</p>
+      <FutureLink>Про ADONIS: історія, ліцензії</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pro__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4) var(--gutter); }
+  .pro__h2 { font-family: var(--font-body); font-size: var(--fs-5); font-weight: 600; letter-spacing: 0; color: var(--color-primary); line-height: 1.3; }
+  .pro__statement { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-2); line-height: 1.12; letter-spacing: -0.015em; max-width: 24ch; text-wrap: balance; }
+
+  /* Full-cycle line: vertical on phones, horizontal from 768 */
+  .cycle { --dot: 16px; position: relative; display: grid; gap: var(--s-3); padding-left: calc(var(--dot) + var(--s-2)); }
+  .cycle::before { content: ""; position: absolute; left: calc(var(--dot) / 2 - 1.5px); top: 0.6em; bottom: 0.6em; width: 3px; background: var(--color-primary); }
+  .cycle li { position: relative; display: flex; align-items: center; }
+  .cycle__dot { position: absolute; left: calc(-1 * (var(--dot) + var(--s-2))); width: var(--dot); height: var(--dot); background: var(--color-surface); border: 3px solid var(--color-primary); }
+  .cycle li:last-child .cycle__dot { background: var(--color-primary); }
+  .cycle__label { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-4); line-height: 1.2; }
+
+  .pro__facts { display: grid; gap: var(--s-2); align-content: start; }
+  .pro__fact { font-size: var(--fs-5); max-width: 36em; }
+  .pro__num { font-family: var(--font-display); font-size: 1.6em; font-weight: 600; line-height: 1; color: var(--color-primary-strong); }
+  .pro__fact--small { color: var(--color-muted); font-size: var(--fs-6); }
+
+  @media (min-width: 768px) {
+    .cycle { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-left: 0; padding-top: calc(var(--dot) + var(--s-2)); gap: var(--gutter); }
+    .cycle::before { left: 0; right: calc(25% - var(--dot)); top: calc(var(--dot) / 2 - 1.5px); bottom: auto; width: auto; height: 3px; }
+    .cycle__dot { left: 0; top: calc(-1 * (var(--dot) + var(--s-2))); }
+    .cycle li { align-items: flex-start; }
+  }
+  @media (min-width: 1024px) {
+    .pro__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--s-5); }
+    .pro__h2 { grid-column: 1 / span 3; padding-top: 0.6em; }
+    .pro__statement { grid-column: 4 / -1; }
+    .cycle { grid-column: 4 / -1; }
+    .pro__facts { grid-column: 4 / span 6; }
+  }
+
+</style>
